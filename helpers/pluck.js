@@ -3,7 +3,8 @@
 const factory = () => {
     return function(collection, path) {
         if (collection && Array.isArray(collection)) {
-            return collection.map(item => Object.hasOwnProperty.call(item, path) ? item[path] : undefined);
+            const key = String(path);
+            return collection.map(item => Object.hasOwnProperty.call(item, key) ? item[key] : undefined);
         }
         return [];
     };

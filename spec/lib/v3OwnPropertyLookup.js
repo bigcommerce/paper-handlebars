@@ -30,6 +30,36 @@ describe('v3 own-property lookup', () => {
                 expect(result).to.equal('[]');
             });
 
+            it('does not reach Function through a stateful lookup key', async () => {
+                const result = await render(
+                    '[{{#with (lookup (lookup "s" "sub") (extend (JSONparseSafe \'{"0":"safe","1":"constructor","length":2}\') ' +
+                    'toString=(lookup (JSONparseSafe "[]") "shift")))}}{{name}}{{/with}}]',
+                    {},
+                );
+                expect(result).to.equal('[]');
+            });
+
+            it('coerces the lookup key once', async () => {
+                let calls = 0;
+                const key = { toString: () => (calls++ ? 'constructor' : 'name') };
+                const result = await render('[{{#with (lookup fn key)}}{{name}}{{/with}}]', { fn: function fn() {}, key });
+                expect(result).to.equal('[]');
+            });
+
+            it('does not resolve inherited members as helpers', async () => {
+                for (const template of ['[{{valueOf}}]', '[{{hasOwnProperty "a"}}]', '[{{__lookupSetter__ "__proto__"}}]']) {
+                    const result = await render(template, { a: 1 }).catch(() => '[]');
+                    expect(result).to.equal('[]');
+                }
+            });
+
+            it('does not resolve inherited members as partials', async () => {
+                for (const template of ['{{> toString}}', '{{> valueOf}}']) {
+                    const error = await render(template, {}).then(() => null, e => e);
+                    expect(error.message).to.include('could not be found');
+                }
+            });
+
             it('still resolves own properties', async () => {
                 const result = await render(
                     '{{list.length}}{{s.length}}{{obj.x.y}}{{lookup list 1}}{{#each list as |it i|}}{{i}}{{it}}{{../s}}{{/each}}{{@root.s}}',
