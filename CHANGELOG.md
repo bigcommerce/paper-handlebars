@@ -1,3 +1,10 @@
+## [6.6.5](https://github.com/bigcommerce/paper-handlebars/compare/v6.6.4...v6.6.5) (2026-12-17)
+
+
+### Bug Fixes
+
+* **TRAC-3089:** do not read this.context when this is undefined ([853bd08](https://github.com/bigcommerce/paper-handlebars/commit/853bd08e6c40d374257c57ba87249ff99e66d22b))
+
 ## [6.6.4](https://github.com/bigcommerce/paper-handlebars/compare/v6.6.3...v6.6.4) (2026-08-17)
 
 
