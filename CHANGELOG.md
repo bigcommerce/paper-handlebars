@@ -1,3 +1,10 @@
+## [6.6.6](https://github.com/bigcommerce/paper-handlebars/compare/v6.6.5...v6.6.6) (2026-12-17)
+
+
+### Bug Fixes
+
+* v3 lookup and helper improvements ([#415](https://github.com/bigcommerce/paper-handlebars/issues/415)) ([5a71af9](https://github.com/bigcommerce/paper-handlebars/commit/5a71af9a4e27acad6fb90af64b734f8ebd309600))
+
 ## [6.6.5](https://github.com/bigcommerce/paper-handlebars/compare/v6.6.4...v6.6.5) (2026-12-17)
 
 
