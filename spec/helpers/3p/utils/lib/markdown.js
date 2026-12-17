@@ -5,6 +5,10 @@ const expect = Code.expect;
 const it = lab.it;
 const describe = lab.describe;
 
+const fs = require("fs");
+const Module = require("module");
+const path = require("path");
+
 const markdown = require("../../../../../helpers/3p/utils/lib/markdown");
 
 const {buildRenderer} = require("../../../../spec-helpers");
@@ -126,6 +130,26 @@ describe("sync", function () {
             expect(b).to.equal(
                 '<pre><code class="language-js"><span class="hljs-keyword">var</span> foo = <span class="hljs-string">&quot;bar&quot;</span>;\n</code></pre>\n'
             );
+            done();
+        });
+    });
+
+    describe("strict mode", function () {
+        // A bundler that emits ES modules makes this file strict, so `this` is
+        // undefined when the helper is called as a plain function.
+        function loadStrict() {
+            const file = require.resolve("../../../../../helpers/3p/utils/lib/markdown");
+            const mod = new Module(file, module);
+            mod.filename = file;
+            mod.paths = Module._nodeModulePaths(path.dirname(file));
+            mod._compile('"use strict";\n' + fs.readFileSync(file, "utf8"), file);
+            return mod.exports;
+        }
+
+        it("should render the {{#markdown}} block helper without `this`:", function (done) {
+            const helper = loadStrict()();
+            const html = helper({fn: () => "**hi**", hash: {}});
+            expect(html).to.equal("<p><strong>hi</strong></p>\n");
             done();
         });
     });

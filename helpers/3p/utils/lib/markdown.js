@@ -33,7 +33,7 @@ module.exports = function markdown(config) {
         }
 
         const md = buildRemarkable(options);
-        const ctx = merge({}, options, (this.context || this), context);
+        const ctx = merge({}, options, (this && this.context) || this || {}, context);
         return md.render(options.fn(ctx));
     }
 
