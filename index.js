@@ -4,6 +4,7 @@ const HandlebarsV3Runtime = require('handlebars/runtime.js');
 const HandlebarsV4 = require('handlebars-v4');
 const HandlebarsV4Runtime = require('handlebars-v4/runtime.js');
 const helpers = require('./helpers');
+const hardenV3 = require('./lib/v3OwnPropertyLookup');
 
 const AppError = require('./lib/appError');
 const { CompileError, FormatError, RenderError, DecoratorError, TemplateNotFoundError, ValidationError, PrecompileError } = require('./lib/errors');
@@ -52,7 +53,7 @@ class HandlebarsRenderer {
                 break;
             case 'v3':
             default:
-                this.handlebars = HandlebarsV3.create();
+                this.handlebars = hardenV3(HandlebarsV3.create());
                 break;
         }
 

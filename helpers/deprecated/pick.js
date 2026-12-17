@@ -10,8 +10,9 @@ const factory = () => {
         const target = args.shift();
         const toReturn = {};
         const paths = args[0];
-        if (paths && Array.isArray(paths)) {
-            paths.forEach((key) => {
+        if (target !== null && target !== undefined && Array.isArray(paths)) {
+            paths.forEach((path) => {
+                const key = String(path);
                 if (Object.hasOwnProperty.call(target, key)) {
                     toReturn[key] = target[key];
                 }

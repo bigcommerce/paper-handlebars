@@ -2,7 +2,8 @@ const Lab = require('lab'),
       lab = exports.lab = Lab.script(),
       describe = lab.experiment,
       it = lab.it,
-      testRunner = require('../spec-helpers').testRunner;
+      expect = require('code').expect,
+      { buildRenderer, testRunner } = require('../spec-helpers');
 
 describe('pluck helper', function() {
     const context = {
@@ -40,6 +41,16 @@ describe('pluck helper', function() {
                 output: ',',
             },
         ], done);
+    });
+
+    it('should convert the key to a string once', function(done) {
+        let calls = 0;
+        const key = { toString: () => (calls++ === 0 ? 'a' : 'b') };
+        const pluck = buildRenderer().handlebars.helpers.pluck;
+
+        expect(pluck([{a: 1, b: 2}, {b: 3}], key)).to.equal([1, undefined]);
+        expect(calls).to.equal(1);
+        done();
     });
 
     it('should return empty array when null is provided', function(done) {
