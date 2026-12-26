@@ -77,7 +77,7 @@ const factory = globals => {
                     break;
 
                 default:
-                    throw new ValidationError("Handlerbars Helper 'if' doesn't know the operator " + operator);
+                    throw new ValidationError("Handlebars Helper 'if' doesn't know the operator " + operator);
             }
         }
 

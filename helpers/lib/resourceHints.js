@@ -54,7 +54,7 @@ function addResourceHint(globals, path, rel, type, cors) {
     }
 
     if (globals.resourceHints.length >= resourceHintsLimit) {
-        console.warn(`Resource hint for [${path}] due to the max limit of allowed hints was reached.`);
+        console.warn(`Resource hint for [${path}] was not added because the max limit of allowed hints was reached.`);
         return path;
     }
 
